@@ -160,3 +160,24 @@ description: 編寫typst(.typ)代碼時使用此skill
 
 
 ]
+
+#H[tsinswreng-scriptorium庫介紹][
+	是本地庫。導入寫法爲
+	`#import "@local/tsinswreng-scriptorium:0.1.0": *`
+	scriptorium
+	庫已自動包含 auto-heading 及 概念鏈 組件。
+	你不需要再翻庫源碼,
+	節約時間
+]
+
+#H[編譯驗證][
+	寫好文檔之後 編譯驗證有無編譯錯誤。
+	編譯僅用于驗證有無編譯錯誤,
+	不要輸出編譯產物!
+	
+	寫好文檔後,
+	僅編譯以驗證。
+	除非用戶明確要求,
+	不需要看文檔渲染效果
+	禁止把文檔轉出成pdf或img後看效果!
+]
