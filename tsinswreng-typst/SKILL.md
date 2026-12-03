@@ -63,6 +63,8 @@ description: 編寫typst(.typ)代碼時使用此skill
 ]
 ```
 
+除此之外還有`#Ok[][]`, `#Ok[][]`表示經過用戶確認, 無需修改。 應儘量避免修改`Ok`中的內容。 實在需要修改則應請示用戶。
+
 ## 綜合示例
 
 ```typ
@@ -72,6 +74,7 @@ description: 編寫typst(.typ)代碼時使用此skill
 
 #let Todo(Title, Body)={}
 #let Wip(Title, Body)={}
+#let Ok(Title, Body)={}
 #H[Typst示例][
 	
 	#H[段落][
@@ -116,9 +119,15 @@ description: 編寫typst(.typ)代碼時使用此skill
 
 ## tsinswreng-scriptorium庫介紹
 
-是本地庫。導入寫法爲 `#import "@local/tsinswreng-scriptorium:0.1.0": *` scriptorium 庫已自動包含 auto-heading 及 概念鏈 組件。 你不需要再翻庫源碼, 節約時間
+是本地庫。導入寫法爲 `#import "@local/tsinswreng-scriptorium:0.1.0": *` scriptorium 庫已自動包含以下組件:
 
-### 列表寫法
+- auto-heading
+- 概念鏈
+- `Todo` `Wip` `Ok`
+
+你不需要再翻庫源碼, 節約時間
+
+### scriptorium庫的列表寫法
 
 ```typ
 #Ul[//Ul是無序, Ol是有序, 可嵌套
@@ -155,8 +164,12 @@ description: 編寫typst(.typ)代碼時使用此skill
 2. b斷行文字, 在標點後斷行, typst的單個換行會渲染成空格
 ```
 
+## 畫圖
+
+使用`#import "@preview/cetz:0.5.2"`
+
 ## 編譯驗證
 
-寫好文檔之後 編譯驗證有無編譯錯誤。 編譯僅用于驗證有無編譯錯誤, 不要輸出編譯產物!
+寫好文檔之後 編譯驗證有無編譯錯誤。 編譯僅用于驗證有無編譯錯誤, **不要輸出編譯產物!** **不要輸出編譯產物!**
 
 寫好文檔後, 僅編譯以驗證。 除非用戶明確要求, 不需要看文檔渲染效果 禁止把文檔轉出成pdf或img後看效果!
