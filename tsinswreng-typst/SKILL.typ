@@ -1,5 +1,6 @@
-#import "@preview/tsinswreng-auto-heading:0.1.0": auto-heading
-#let H = auto-heading
+#import "@local/tsinswreng-scriptorium:0.1.0": *
+//#show: _Show
+
 \-\-\-
 
 name: tsinswreng-typst
@@ -11,14 +12,14 @@ description: 編寫typst(.typ)代碼時使用此skill
 #H[標題寫法][
 	- 使用 `auto-heading` 庫;
 	- *不要*把標題編號硬編碼到標題文本中!
+	見後文綜合示例
 ]
 
 #H[加粗寫法][
-	- #[`*`號包裹的內容是加粗文本。
-			注意別和markdown搞混了!
-			typst是單個`*`包裹]
+	`*`號包裹的內容是加粗文本。
+	注意別和markdown搞混了!
+	typst是單個`*`包裹
 ]
-
 
 #H[標點後換行][
 	在以下標點符號後換行:
@@ -37,7 +38,7 @@ description: 編寫typst(.typ)代碼時使用此skill
 	- 方便diff
 ]
 
-#H[Todo處理][
+#H[批閱標記][
 	`#Todo`是用戶對文章的批註,
 	通常表示此處待改。
 
@@ -75,59 +76,63 @@ description: 編寫typst(.typ)代碼時使用此skill
 	實在需要修改則應請示用戶。
 ]
 
-#H[綜合示例][
-	```typ
-	//自動標題庫
-	#import "@preview/tsinswreng-auto-heading:0.1.0": auto-heading
-	#let H = auto-heading
 
-	#let Todo(Title, Body)={}
-	#let Wip(Title, Body)={}
-	#let Ok(Title, Body)={}
-	#H[Typst示例][
-		
-		#H[段落][
-			這是第一段的第一句話的前半句,
-			這是第一段的第一句話的後半句。
-			這是第一段的第二句話。
-		
-			#P[
-				這是第二段的第一句話。
-				這是第二段的第二句話。
-				若不用`P`函數就直接用空行(連續兩個及以上的`\n`)來作分段,
-				單獨的一個`\n`在typst中將被渲染爲空格。
-			]
-			
-		]
-		
-		#H[北風和太陽][
-			北風和太陽是好朋友。//標點後斷行
-			可有一天,
-			他們為了爭論誰的本領大而吵起來了。
-			
-			北風說:
-			「我的本領大!
-			我只要輕輕一口氣,
-			人們全都凍得發抖。」
-			太陽說:
-			「我的本領大!
-			我只要稍稍一用力,
-			人們全都熱得出汗。」
-			他們爭來爭去,
-			誰也說服不了誰。
-		]
-		
-		#H[這是第二個二級標題][
-			無序列表:
-			就是把有序列表的`+`號改成`-`號。
-			注意所有列表/標題 序號都必須用讓typst自動計數，
-			禁止硬編碼！
-		]
-	]
 
-	```
+#H[使用tsinswreng-scriptorium庫][
+	是本地庫。常規導入寫法爲
+	`#import "@local/tsinswreng-scriptorium:0.1.0": *`
+	
+	scriptorium
+	庫已自動包含以下組件:
+	- 標題與列表設拖(`#H`,`#I`,`#Ol`,`#Ul`等)
+	- 概念鏈 (`#MkTerms`等, 爲全套完整實現, 與概念鏈skill展示的寫法一致)
+	- 批註工具(如`#Todo` `#Wip` `#Ok`等)
+	這些組件的用法/API 已在本skill中說明。
+	*你不需要再翻庫源碼,
+	不要把時間浪費在翻閱scriptorium源碼上！*
+
 ]
 
+#H[畫圖][
+	使用`#import "@preview/cetz:0.5.2"`
+	注意畫圖時 圖中元素要用相對位置,
+	勿用絕對位置,
+	避免牽一髮而動全身
+]
+
+
+#H[綜合示例][
+	#raw(
+		read("Example.typ"),
+		block: true,
+		lang: "typ"
+	)
+]
+
+#let 編譯驗證 = [
+寫好文檔之後 編譯驗證有無編譯錯誤。
+編譯僅用于驗證有無編譯錯誤,
+*不要輸出編譯產物!*
+*不要輸出編譯產物!*
+
+寫好文檔後,
+僅編譯以驗證。
+除非用戶明確要求,
+不需要看文檔渲染效果
+禁止把文檔轉出成pdf或img後看效果!
+]
+
+#H[編譯驗證][
+	#編譯驗證
+]
+
+#H[再次強調][
+	#I[#編譯驗證]
+	#I[畫圖時用相對位置, 避免牽一髮而動全身]
+	#I[不得浪費時間翻閱scriptorium源碼,
+		skill中已說明scriptorium各功能的用法
+	]
+]
 
 #if false {
 	[
@@ -170,67 +175,3 @@ description: 編寫typst(.typ)代碼時使用此skill
 		]
 	]
 }
-
-
-#H[tsinswreng-scriptorium庫介紹][
-	是本地庫。導入寫法爲
-	`#import "@local/tsinswreng-scriptorium:0.1.0": *`
-	scriptorium
-	庫已自動包含以下組件:
-	- auto-heading
-	- 概念鏈
-	- `Todo` `Wip` `Ok`
-	你不需要再翻庫源碼,
-	節約時間
-
-	#H[scriptorium庫的列表寫法][
-		````typ
-		#Ul[//Ul是無序, Ol是有序, 可嵌套
-			#I[a] // #I是列表項, 可接收一個或兩個content參數。
-			#I[b][ // #I 第一個內容和第二個內容之間會換行, 因爲可以拿#I當小標題用 即 #I[小標題][內容]
-				#I[b1]
-				#I[b2]
-			]
-			#I[c]
-		]
-		````
-		能用`#Ul`,`#Ol`,`#I`時就不要用原生列表寫法
-
-		文本在標點後斷行的原則仍適用于列表
-
-		正確示例:
-		````typst
-		#Ol[
-			#I[a不斷行文字]
-			#I[
-				b斷行文字,
-				在標點後斷行,
-				typst的單個換行會渲染成空格
-			]
-		]
-		````
-
-		以上代碼的渲染效果爲:
-		```
-		1. a不斷行文字
-		2. b斷行文字, 在標點後斷行, typst的單個換行會渲染成空格
-		```
-	]
-]
-
-#H[畫圖][
-	使用`#import "@preview/cetz:0.5.2"`
-]
-
-#H[編譯驗證][
-	寫好文檔之後 編譯驗證有無編譯錯誤。
-	編譯僅用于驗證有無編譯錯誤,
-	*不要輸出編譯產物!*
-	*不要輸出編譯產物!*
-
-	寫好文檔後,
-	僅編譯以驗證。
-	除非用戶明確要求,
-	不需要看文檔渲染效果
-	禁止把文檔轉出成pdf或img後看效果!
-]
